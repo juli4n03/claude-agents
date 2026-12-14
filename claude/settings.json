@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(ls *)",
       "Bash(git status *)",
@@ -28,24 +27,17 @@
       "Bash(aws glue delete-*)",
       "Bash(aws athena delete-*)",
       "Bash(aws s3api delete-*)"
-    ]
-  },
-  "enabledPlugins": {
-    "context7@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": true,
-    "databricks@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "claude-plugins-official": {
-      "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
-    }
+    ],
+    "defaultMode": "auto"
   },
   "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "python3 ~/.claude/hooks/check_nb.py --marca" }
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/check_nb.py --marca"
+          }
         ]
       }
     ],
@@ -53,16 +45,45 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 ~/.claude/hooks/guard_bash.py" }
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/guard_bash.py"
+          }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python3 ~/.claude/hooks/check_nb.py" }
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/check_nb.py"
+          }
         ]
       }
     ]
-  }
+  },
+  "enabledPlugins": {
+    "context7@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "databricks@claude-plugins-official": true,
+    "chatcut@chatcut-inc": false
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "chatcut-inc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/ChatCut-Inc/agent-plugin.git",
+        "ref": "main"
+      }
+    }
+  },
+  "theme": "dark"
 }
